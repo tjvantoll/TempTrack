@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/Card";
+import { CustomerLogo } from "@/components/CustomerLogo";
 import { ErrorNotice, SetupNotice } from "@/components/ErrorNotice";
 import { FleetMapPanel } from "@/components/FleetMapPanel";
 import { Temperature } from "@/components/Temperature";
@@ -216,23 +217,26 @@ export default async function FleetPage({ params }: PageProps<"/fleets/[uid]">) 
     <div className="space-y-8">
       <div className="space-y-3">
         <BackToFleets />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold text-ink">{fleetLabel}</h1>
-          <p className="text-sm text-muted">
-            {devices.length === 1 ? "1 device" : `${devices.length} devices`}
-            {alerting > 0 && (
-              <>
-                {" · "}
-                <span style={{ color: "var(--alert-ink)" }}>
-                  {alerting === 1 ? "1 with an active alert" : `${alerting} with active alerts`}
-                </span>
-              </>
-            )}
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <CustomerLogo name={fleetLabel} size={44} />
+            <div>
+              <h1 className="text-xl font-semibold text-ink">{fleetLabel}</h1>
+              <p className="text-sm text-muted">
+                {devices.length === 1 ? "1 device" : `${devices.length} devices`}
+                {alerting > 0 && (
+                  <>
+                    {" · "}
+                    <span style={{ color: "var(--alert-ink)" }}>
+                      {alerting === 1 ? "1 with an active alert" : `${alerting} with active alerts`}
+                    </span>
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+          <UnitToggle />
         </div>
-        <UnitToggle />
-      </div>
       </div>
 
       <FleetMapPanel devices={devices} />

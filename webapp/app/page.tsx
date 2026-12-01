@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { CustomerLogo } from "@/components/CustomerLogo";
 import { ErrorNotice, SetupNotice } from "@/components/ErrorNotice";
 import { deviceHref, fleetHref } from "@/lib/device-url";
 import {
@@ -86,13 +87,7 @@ export default async function FleetsPage({ searchParams }: PageProps<"/">) {
               className="flex h-full flex-col gap-4 rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(31,49,64,0.04)] transition-colors hover:border-primary/50 hover:bg-surface-alt"
             >
               <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="flex size-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold text-primary"
-                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)" }}
-                >
-                  {initials(card.label)}
-                </span>
+                <CustomerLogo name={card.label} />
                 <div className="min-w-0">
                   <h2 className="truncate font-semibold text-ink">{card.label}</h2>
                   <p className="text-sm text-muted">
@@ -150,10 +145,4 @@ async function summarize(fleets: FleetSummary[], devices: DeviceSummary[]): Prom
       lastActivityMs: activity.length ? Math.max(...activity) : null,
     };
   });
-}
-
-/** "Meridian Cold Chain" → "MC". */
-function initials(label: string) {
-  const words = label.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w));
-  return (words.length > 1 ? words[0][0] + words[1][0] : label.slice(0, 2)).toUpperCase();
 }
