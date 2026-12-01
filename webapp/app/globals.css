@@ -529,6 +529,54 @@ body {
   color: var(--alert-ink);
 }
 
+/* Several devices at one spot: a numbered badge whose halo reads as "more than
+   one", with the same label style as a single device. Anchored on the badge's
+   center, so it sits where the devices are. */
+.fleet-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fleet-group-count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 3px solid var(--surface);
+  box-shadow:
+    0 0 0 1px var(--border-strong),
+    0 0 0 6px color-mix(in srgb, var(--secondary) 28%, transparent);
+}
+
+.fleet-group-alert .fleet-group-count {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--border-strong),
+    0 0 0 6px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.fleet-group-alert .fleet-marker-label {
+  color: var(--alert-ink);
+}
+
+/* A big group's list scrolls inside its popup rather than running off the map. */
+.fleet-group-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
 /* Where a current journey on the fleet map set out from. */
 .track-map .journey-start {
   stroke: var(--secondary);
