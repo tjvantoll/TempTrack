@@ -12,7 +12,12 @@ export function deviceHref(uid: string, page: "dashboard" | "settings" = "dashbo
   return query ? `${path}?${query}` : path;
 }
 
-/** The `[uid]` route param, decoded whether or not the browser escaped it. */
+/** A fleet's page. Fleet UIDs (`fleet:…`) are escaped for the same reason as device UIDs above. */
+export function fleetHref(fleetUid: string) {
+  return `/fleets/${encodeURIComponent(fleetUid)}`;
+}
+
+/** A `[uid]` route param (device or fleet), decoded whether or not the browser escaped it. */
 export function decodeDeviceParam(raw: string): string {
   try {
     return decodeURIComponent(raw);

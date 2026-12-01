@@ -5,11 +5,13 @@
  *
  * The Notecard never sends a "journey ended" note — it simply stops writing
  * tracking events once the device has been still for `_gps_journey_secs` (5 min
- * by default). So "current" can only be judged by recency. While moving, the
- * firmware tracks every 5 minutes (firmware/src/config.cpp), so this allows a
- * few missed reports plus sync delay before the trip is treated as over.
+ * by default). So "current" can only be judged by recency. A moving device's
+ * newest event reaches Notehub up to a sync interval (30 minutes on truck
+ * power) plus a tracking interval (up to 10 minutes) after it was taken, so
+ * anything shorter makes a trip in progress blink off between uploads. This
+ * allows that plus a missed report.
  */
-export const CURRENT_JOURNEY_MS = 30 * 60 * 1000;
+export const CURRENT_JOURNEY_MS = 50 * 60 * 1000;
 
 export type FleetJourney = {
   /** The journey's ID, which is also when it started (UNIX seconds). */

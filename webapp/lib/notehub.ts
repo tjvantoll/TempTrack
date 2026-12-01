@@ -234,6 +234,23 @@ export const listDevices = cache(async (): Promise<DeviceSummary[]> => {
   return devices.map(toDeviceSummary).filter((d) => d.uid.length > 0);
 });
 
+export type FleetSummary = { uid: string; label: string };
+
+type FleetsResponse = { fleets?: Array<Record<string, unknown>> };
+
+/**
+ * The project's fleets — one per TempTrack customer — sorted by name. Request
+ * cached like `listDevices`.
+ */
+export const listFleets = cache(async (): Promise<FleetSummary[]> => {
+  const api = new NotehubJs.ProjectApi(client());
+  const response = await call<FleetsResponse>("list fleets", () => api.getFleets(projectUid()));
+  return (response?.fleets ?? [])
+    .map((fleet) => ({ uid: String(fleet["uid"] ?? ""), label: String(fleet["label"] ?? fleet["uid"] ?? "") }))
+    .filter((fleet) => fleet.uid.length > 0)
+    .sort((a, b) => a.label.localeCompare(b.label));
+});
+
 export type ResolvedDevice = {
   device: DeviceSummary;
   all: DeviceSummary[];
@@ -266,6 +283,7 @@ type RawEvent = Record<string, unknown>;
  */
 async function fetchAllEvents(opts: {
   deviceUid?: string;
+  fleetUid?: string;
   files: string;
   startSec: number;
   endSec: number;
@@ -280,6 +298,7 @@ async function fetchAllEvents(opts: {
         pageSize: MAX_PAGE_SIZE,
         pageNum,
         ...(opts.deviceUid ? { deviceUID: [opts.deviceUid] } : {}),
+        ...(opts.fleetUid ? { fleetUID: [opts.fleetUid] } : {}),
         files: opts.files,
         startDate: opts.startSec,
         endDate: opts.endSec,
@@ -349,12 +368,14 @@ export async function fetchAlerts(opts: {
 }
 
 /**
- * Every device's alerts in one request, keyed by DeviceUID. Devices with none
- * in the window are absent from the map.
+ * Every device's alerts in one request, keyed by DeviceUID — the whole
+ * project's, or one fleet's. Devices with none in the window are absent from
+ * the map.
  */
 export async function fetchFleetAlerts(opts: {
   startSec: number;
   endSec: number;
+  fleetUid?: string;
 }): Promise<Map<string, AlertSample[]>> {
   const events = await fetchAllEvents({ ...opts, files: ALERT_NOTEFILE });
   return groupByDevice(events, toAlertSample);
@@ -461,12 +482,14 @@ export async function fetchTrackPoints(opts: {
 }
 
 /**
- * Every device's track points in one request, keyed by DeviceUID. Devices
- * with none in the window are absent from the map.
+ * Every device's track points in one request, keyed by DeviceUID — the whole
+ * project's, or one fleet's. Devices with none in the window are absent from
+ * the map.
  */
 export async function fetchFleetTrackPoints(opts: {
   startSec: number;
   endSec: number;
+  fleetUid?: string;
 }): Promise<Map<string, TrackPoint[]>> {
   const events = await fetchAllEvents({ ...opts, files: TRACK_NOTEFILE });
   return groupByDevice(events, toTrackPoint);
