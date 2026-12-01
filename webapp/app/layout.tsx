@@ -10,7 +10,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "TempTrack",
   description: "Location and temperature alerting for the TempTrack connected tracker.",
-  icons: { icon: "/logo.png" },
+  // The favicon is app/icon.svg: the pin mark alone, since the full logo's
+  // wordmark is unreadable at tab size.
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

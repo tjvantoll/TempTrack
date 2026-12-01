@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- The TempTrack mark alone (see components/Logo.tsx): a map pin holding a thermometer. -->
+  <path d="M50 4C29.5 4 13 20.5 13 41C13 62 34 79 47.4 95.2a3.4 3.4 0 0 0 5.2 0C66 79 87 62 87 41C87 20.5 70.5 4 50 4Z" fill="#257DA9"/>
+  <circle cx="50" cy="53" r="11.5" fill="#F8F7F3"/>
+  <rect x="43.5" y="17" width="13" height="30" rx="6.5" fill="#F8F7F3"/>
+  <g fill="#D84838">
+    <circle cx="50" cy="53" r="7"/>
+    <rect x="46.5" y="28" width="7" height="26" rx="3.5"/>
+  </g>
+</svg>
